@@ -1,0 +1,79 @@
+{
+    "designSystem": {
+      "name": "Project Dashboard UI",
+      "version": "1.0.0"
+    },
+    "tokens": {
+      "colors": {
+        "background": {
+          "default": { "value": "#F0F2F5", "description": "Main content area background color." }
+        },
+        "surface": {
+          "default": { "value": "#FFFFFF", "description": "Background color for components like cards." }
+        },
+        "sidebar": {
+          "value": "#1F2937", "description": "Background for the primary sidebar."
+        },
+        "text": {
+          "primary": { "value": "#111827", "description": "For headings and primary text content." },
+          "secondary": { "value": "#6B7280", "description": "For metadata, icons, and less prominent text." },
+          "onInteractive": { "value": "#F9FAFB", "description": "Text/icon color on dark interactive elements like the FAB." }
+        },
+        "interactive": {
+          "primary": { "value": "#4B5563", "description": "Background for primary buttons like the FAB." },
+          "primaryHover": { "value": "#374151", "description": "Hover state for primary buttons." }
+        },
+        "shadow": {
+          "value": "rgba(0, 0, 0, 0.08)", "description": "Base color for casting shadows."
+        }
+      },
+      "typography": {
+        "fontFamily": {
+          "primary": { "value": "'Poppins', sans-serif", "description": "Primary font for the UI." }
+        },
+        "size": {
+          "h1": { "value": "28px", "description": "For main page titles." },
+          "h2": { "value": "22px", "description": "For component titles, like card headers." },
+          "body": { "value": "14px", "description": "For standard body and metadata text." },
+          "icon": { "value": "18px", "description": "Default size for icons." }
+        },
+        "weight": {
+          "regular": { "value": 400, "description": "Regular font weight." },
+          "medium": { "value": 500, "description": "Medium font weight." },
+          "semiBold": { "value": 600, "description": "Semi-bold font weight for titles." }
+        }
+      },
+      "spacing": {
+        "small": { "value": "8px", "description": "Small spacing unit for inner component elements." },
+        "medium": { "value": "16px", "description": "Medium spacing unit." },
+        "large": { "value": "24px", "description": "Large spacing for gaps between components." },
+        "xlarge": { "value": "32px", "description": "Extra-large spacing for section padding." },
+        "xxlarge": { "value": "40px", "description": "Page-level padding." }
+      },
+      "borderRadius": {
+        "medium": { "value": "12px", "description": "Standard border radius for cards." },
+        "small": { "value": "8px", "description": "For smaller components like dropdown menus." },
+        "full": { "value": "50%", "description": "For circular elements like the FAB." }
+      },
+      "shadows": {
+        "default": { "value": "0 4px 12px", "description": "Standard elevation shadow for cards and buttons." },
+        "hover": { "value": "0 8px 20px", "description": "Elevated shadow for hover states." }
+      },
+      "components": {
+        "card": {
+          "backgroundColor": { "value": "{colors.surface.default.value}" },
+          "padding": { "value": "20px" },
+          "borderRadius": { "value": "{borderRadius.medium.value}" },
+          "boxShadow": { "value": "{shadows.default.value} {colors.shadow.value}" },
+          "transition": { "value": "all 0.2s ease-in-out"}
+        },
+        "fab": {
+          "size": { "value": "50px" },
+          "backgroundColor": { "value": "{colors.interactive.primary.value}" },
+          "iconColor": { "value": "{colors.text.onInteractive.value}" },
+          "borderRadius": { "value": "{borderRadius.full.value}" },
+          "boxShadow": { "value": "{shadows.default.value} {colors.shadow.value}" }
+        }
+      }
+    }
+  }
