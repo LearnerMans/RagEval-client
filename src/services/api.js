@@ -101,3 +101,42 @@ export const projectAPI = {
     }
   },
 };
+
+// API service for corpus ingest
+export const corpusAPI = {
+  async ingestCorpus({ projectId, files = [], urls = [] }) {
+    const form = new FormData();
+    form.append('project_id', projectId);
+    form.append('urls', JSON.stringify(urls));
+    for (const file of files) {
+      form.append('files', file);
+    }
+
+    const response = await fetch(`${API_BASE_URL}/corpus/ingest`, {
+      method: 'POST',
+      body: form,
+    });
+    if (!response.ok) {
+      let detail = 'Failed to ingest corpus';
+      try { const err = await response.json(); detail = err.detail || detail; } catch {}
+      throw new Error(detail);
+    }
+    return response.json();
+  },
+  async getCorpus(projectId) {
+    try {
+      const response = await fetch(`${API_BASE_URL}/projects/${projectId}`);
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.detail || 'Failed to fetch corpus');
+      }
+
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching corpus:', error);
+      throw error;
+    }
+  },
+};
+
